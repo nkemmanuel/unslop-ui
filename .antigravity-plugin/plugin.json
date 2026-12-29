@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "unslop-ui",
+  "displayName": "Unslop UI",
+  "version": "1.0.0",
+  "description": "Find and fix the 30 habits that make an interface look AI-generated. Includes the unslop-ui skill, core design guardrails, a DOM measurement audit script, and a UI review agent.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run an unslop-ui visual and DOM alignment audit on this app at mobile and desktop widths",
+    "Review this screen for unnecessary decoration, hype copy, competing buttons, and alignment drift",
+    "Check every form, empty state, and loading state here and report what to fix and what to leave alone"
+  ],
+  "author": {
+    "name": "N.K. Emmanuel",
+    "url": "https://github.com/nkemmanuel"
+  },
+  "homepage": "https://github.com/nkemmanuel/unslop-ui",
+  "repository": "https://github.com/nkemmanuel/unslop-ui",
+  "license": "MIT",
+  "keywords": [
+    "ui",
+    "design",
+    "ux",
+    "frontend",
+    "audit",
+    "design-review",
+    "alignment"
+  ]
+}

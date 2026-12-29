@@ -1,0 +1,15 @@
+---
+description: Anti-slop UI guardrails for building, reviewing, and cleaning up interfaces. Everything on screen must earn its place; user choices win.
+globs: "**/*.css, **/*.scss, **/*.tsx, **/*.jsx, **/*.html, **/*.vue, **/*.svelte, **/*.astro"
+alwaysApply: false
+---
+
+# Unslop UI Guardrails
+
+Everything on the screen has to earn its place. What the user explicitly chose wins; keep user-requested colors, layouts, or wording and note any conflict instead of overriding them. Never drop real information or features just to look cleaner.
+
+1. **Decoration:** Drop decorative left border stripes, gratuitous gradients/glows/colored shadows, emoji or character icons, sparkle icons on AI features, fake pulsing live dots, random multi-color icon/tag tints, nested bordered boxes, and invented stand-in illustrations where photos belong.
+2. **Words:** Delete helper text or placeholders that repeat labels. Drop hype words, decorative pills or tracked uppercase kickers above headings, vague buttons (Submit, OK, Confirm), decorative punctuation, unverified stats, and mixed date/currency/unit formats.
+3. **Hierarchy:** One filled primary button per view; badge exceptions only; keep 3 to 4 font sizes (mobile inputs at least 16px); put primary content first; keep control types consistent for the same kind of setting.
+4. **Alignment:** Match column left and right edges to 0px variance, keep container width and side margins consistent across pages, and stick to one spacing scale (4, 8, 12, 16, 24, 32px).
+5. **Behavior:** Make whole cards/rows clickable when they have one main destination, scope hover styles inside `@media (hover: hover)`, never stack dialogs, reserve space for media to avoid layout shift, show empty states only after loading finishes, and keep scrollbars thin and layout-stable (`scrollbar-width: thin`, `scrollbar-gutter: stable`).
