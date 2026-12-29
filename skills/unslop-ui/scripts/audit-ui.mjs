@@ -30,8 +30,16 @@ const arg = (k, d) => {
 };
 
 const pages = arg('pages', '/').split(',').map(p => (p.startsWith('/') ? p : '/' + p));
-const widths = arg('widths', '390,1440').split(',').map(Number).filter(Boolean);
+const widths = arg('widths', '390,1440').split(',').map(Number).filter(n => Number.isFinite(n) && n > 0);
 const schemes = arg('schemes', 'light').split(',').filter(s => s === 'light' || s === 'dark');
+if (!widths.length) {
+  console.error('Error: --widths must contain at least one positive viewport width (e.g. 390,1440).');
+  process.exit(2);
+}
+if (!schemes.length) {
+  console.error('Error: --schemes must contain light and/or dark.');
+  process.exit(2);
+}
 const outFile = arg('out', './unslop-report.json');
 const shotsDir = arg('shots', '');
 
@@ -47,7 +55,9 @@ function loadPlaywright() {
   for (const mod of candidates) {
     try {
       const loaded = req(mod);
-      if (loaded?.chromium) return loaded;
+      if (loaded?.chromium) {
+        return { chromium: loaded.chromium, isCore: /playwright-core/.test(String(mod)) };
+      }
     } catch {
       // try next candidate
     }
@@ -351,7 +361,8 @@ const scanPage = () => {
   const main = document.querySelector('main');
   r.mainRect = main && vis(main) ? { left: Math.round(box(main).left), right: Math.round(box(main).right), width: Math.round(box(main).width) } : null;
   const f = document.querySelector('footer');
-  r.footerLeft = f ? Math.min(...[...f.querySelectorAll('a,p')].filter(vis).map(e => Math.round(box(e).left)), 9999) : null;
+  const footerLefts = f ? [...f.querySelectorAll('a,p')].filter(vis).map(e => Math.round(box(e).left)) : [];
+  r.footerLeft = footerLefts.length ? Math.min(...footerLefts) : null;
 
   const standardScale = new Set([0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 72, 80, 96]);
   const gaps = new Set();
@@ -368,7 +379,7 @@ const scanPage = () => {
 
   // 5. Behavior & Scrollbars
   r.partlyClickable = all
-    .filter(e => e.matches('li,article,[class*=card],[class*=row]') && box(e).width > 200 && !e.closest('a') && !e.querySelector('a a'))
+    .filter(e => e.matches('li,article,[class*=card],[class*=row]') && box(e).width > 200 && !e.closest('a'))
     .filter(e => {
       const a = [...e.querySelectorAll('a[href],button')].filter(vis);
       if (a.length !== 1 || !e.querySelector('h2,h3,h4,img')) return false;
@@ -381,16 +392,19 @@ const scanPage = () => {
     })
     .map(tag);
 
-  // Inspect same-origin stylesheets for :hover rules not inside @media (hover: hover)
+  // Inspect same-origin stylesheets for :hover rules not inside @media (hover: hover) or (any-hover: hover)
   const unguardedHover = [];
   const walkRules = (rules, inHoverMedia) => {
     for (const rule of rules) {
       if (rule.type === CSSRule.MEDIA_RULE) {
         const cond = rule.conditionText || rule.media?.mediaText || '';
-        walkRules(rule.cssRules, inHoverMedia || /\bhover\s*:\s*hover\b/i.test(cond));
+        walkRules(rule.cssRules, inHoverMedia || /\b(?:any-)?hover\s*:\s*hover\b/i.test(cond));
       } else if (rule.type === CSSRule.STYLE_RULE) {
         if (/:hover\b/.test(rule.selectorText || '') && !inHoverMedia) {
           unguardedHover.push(rule.selectorText.trim().slice(0, 80));
+        }
+        if (rule.cssRules && rule.cssRules.length) {
+          walkRules(rule.cssRules, inHoverMedia);
         }
       } else if (rule.cssRules) {
         walkRules(rule.cssRules, inHoverMedia);
@@ -407,9 +421,14 @@ const scanPage = () => {
   r.unguardedHoverCount = unguardedHover.length;
   r.unguardedHoverSample = [...new Set(unguardedHover)].slice(0, 15);
 
+  const imgLabel = src => (src.startsWith('data:') ? 'data-uri-image' : src.split('/').pop().slice(0, 60));
+  r.brokenImages = [...document.images]
+    .filter(i => i.complete && i.naturalWidth === 0 && i.currentSrc)
+    .map(i => imgLabel(i.currentSrc));
+
   r.imagesWithoutSize = [...document.images]
     .filter(i => vis(i) && !(i.getAttribute('width') && i.getAttribute('height')) && cs(i).aspectRatio === 'auto' && cs(i).position !== 'absolute')
-    .map(i => i.currentSrc.split('/').pop().slice(0, 60));
+    .map(i => imgLabel(i.currentSrc));
 
   r.overflowX = Math.max(0, document.documentElement.scrollWidth - innerWidth);
 
@@ -423,8 +442,11 @@ const scanPage = () => {
   return r;
 };
 
-const { chromium } = loadPlaywright();
-const execPath = findChromeExecutable();
+const { chromium, isCore } = loadPlaywright();
+const execPath = process.env.CHROME_PATH || (isCore ? findChromeExecutable() : undefined);
+if (isCore && !execPath) {
+  throw new Error('playwright-core loaded, but no Chrome/Chromium binary was found. Install Chrome or set CHROME_PATH.');
+}
 const browser = await chromium.launch(execPath ? { executablePath: execPath } : {});
 
 if (shotsDir) fs.mkdirSync(shotsDir, { recursive: true });
@@ -539,9 +561,22 @@ const report = { baseUrl, auditedAt: new Date().toISOString(), crossPageDrift, p
 fs.mkdirSync(path.dirname(path.resolve(outFile)), { recursive: true });
 fs.writeFileSync(outFile, JSON.stringify(report, null, 2));
 
-const summary = {};
+const summary = {
+  maxCls: 0,
+  maxOverflowX: 0,
+  maxUnguardedHover: 0,
+  maxFontSizes: 0,
+  nonStandardScrollbars: 0,
+};
 const skipKeys = new Set(['numbers', 'fontSizes', 'gapValues', 'unguardedHoverSample']);
 for (const r of results) {
+  if (typeof r.cls === 'number') summary.maxCls = Math.max(summary.maxCls, r.cls);
+  if (typeof r.overflowX === 'number') summary.maxOverflowX = Math.max(summary.maxOverflowX, r.overflowX);
+  if (typeof r.unguardedHoverCount === 'number') summary.maxUnguardedHover = Math.max(summary.maxUnguardedHover, r.unguardedHoverCount);
+  if (typeof r.fontSizeCount === 'number') summary.maxFontSizes = Math.max(summary.maxFontSizes, r.fontSizeCount);
+  if (r.scrollbar && (r.scrollbar.width !== 'thin' || !String(r.scrollbar.gutter).includes('stable'))) {
+    summary.nonStandardScrollbars += 1;
+  }
   for (const [k, v] of Object.entries(r)) {
     if (Array.isArray(v) && !skipKeys.has(k)) {
       summary[k] = (summary[k] || 0) + v.length;

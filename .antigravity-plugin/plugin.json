@@ -2,13 +2,14 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "unslop-ui",
   "displayName": "Unslop UI",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Find and fix the 30 habits that make an interface look AI-generated, plus durable /design-principles, /project-goals, and /empirical-research workflows, a DOM measurement audit script, and a UI review agent.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Run an unslop-ui visual and DOM alignment audit on this app at mobile and desktop widths",
-    "Review this screen for unnecessary decoration, hype copy, competing buttons, and alignment drift",
-    "Check every form, empty state, and loading state here and report what to fix and what to leave alone"
+    "Extract 5 durable design principles from this repo's last 100 commits and PR reviews",
+    "Define project goals with a measurable North Star and runnable baseline checks",
+    "Vet this UI proposal with a 3-gate empirical research check before building"
   ],
   "author": {
     "name": "N.K. Emmanuel",

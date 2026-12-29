@@ -15,7 +15,7 @@ Adapted from Lauren Tan's "3 Skills for 2027" workflow.
 2. **Propose one measurable number for the whole project (North Star) and one for each subsystem.** Every metric must be numeric or strictly binary (for example: `0 hard failures`, `CLS <= 0.05`, `85/85 tests pass`, `sign-up < 60s`).
 3. **Write the exact command to measure each metric and run today's baseline.** Record actual observed baseline numbers with the date measured.
 4. **Ask the user to approve the North Star and subsystem targets.**
-5. **Save targets, baseline, and exact runnable commands to `.agents/skills/project-goals/SKILL.md` for this project.**
+5. **Save targets, baseline, and exact runnable commands to the project's locked skill file** (`.agents/skills/project-goals/SKILL.md` for Antigravity/Cursor, or `.claude/skills/project-goals/SKILL.md` for Claude Code).
 
 ## Rules
 
