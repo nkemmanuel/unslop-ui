@@ -8,7 +8,10 @@ One principle sits behind all 30 rules: **everything on the screen has to earn i
 
 | Component | Path | Purpose |
 | --- | --- | --- |
-| Skill | `skills/unslop-ui/SKILL.md` | Full 30-rule audit methodology across Decoration, Words, Hierarchy, Alignment, and Behavior, plus quick searches and report format. Invoked automatically or via `/unslop-ui`. |
+| Skill: `unslop-ui` | `skills/unslop-ui/SKILL.md` | Full 30-rule audit methodology across Decoration, Words, Hierarchy, Alignment, and Behavior, plus quick searches and report format. Invoked automatically or via `/unslop-ui`. |
+| Skill: `design-principles` | `skills/design-principles/SKILL.md` | Extract 5 durable decision principles from any repo's last 100 commits and PR reviews, approve before locking, and eval against 5 past PRs. |
+| Skill: `project-goals` | `skills/project-goals/SKILL.md` | Define one North Star metric and one hard number per subsystem with exact runnable checks and baseline tracking. |
+| Skill: `empirical-research` | `skills/empirical-research/SKILL.md` | 3-gate evidence check against `/design-principles`, `/project-goals`, and a minimal spike before shipping, with a 5-hidden-decision autonomy eval. |
 | Audit script | `skills/unslop-ui/scripts/audit-ui.mjs` | Portable Playwright DOM and `getBoundingClientRect` measurement tool for any web URL across mobile and desktop widths and light/dark themes. |
 | Guardrails rule | `rules/AGENTS.md` and `.cursor/rules/unslop-ui.mdc` | Concise anti-slop guardrails that keep generated UIs clean without bloating context. |
 | Review agent | `agents/ui-unslop-reviewer.md` | Dedicated UI audit agent that measures rendered pages and returns a structured `Fixed` / `Left alone` / `Not checked` report. |

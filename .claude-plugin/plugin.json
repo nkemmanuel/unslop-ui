@@ -1,7 +1,7 @@
 {
   "name": "unslop-ui",
-  "version": "1.0.0",
-  "description": "Find and fix the 30 habits that make an interface look AI-generated. Includes the unslop-ui skill, core design guardrails, a DOM measurement audit script, and a UI review agent.",
+  "version": "1.1.0",
+  "description": "Find and fix the 30 habits that make an interface look AI-generated, plus durable /design-principles, /project-goals, and /empirical-research workflows, a DOM measurement audit script, and a UI review agent.",
   "author": {
     "name": "N.K. Emmanuel",
     "url": "https://github.com/nkemmanuel"
