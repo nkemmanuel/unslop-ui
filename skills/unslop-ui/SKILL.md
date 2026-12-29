@@ -1,106 +1,106 @@
 ---
 name: unslop-ui
-description: Find and fix the 30 habits that make an interface look AI-generated - decoration without meaning, wordy or hyped copy, too many competing buttons and badges, uneven alignment and spacing, layout shift, half-clickable rows, stacked dialogs, mismatched loading states. Use when building, reviewing, restyling or cleaning up any screen, or when the user says a UI looks generic, sloppy, templated, cluttered, misaligned or "AI-made", or asks to unslop it. For motion use the animation skills; this one is about what is on the screen.
+description: Find and fix the 30 habits that make an interface look AI-generated - meaningless decoration, wordy or hyped copy, competing buttons and badges, alignment and spacing drift, layout shift, half-clickable cards, stacked dialogs, and jarring loading states. Use when building, reviewing, restyling, or cleaning up any UI, or when the user says a screen looks generic, cluttered, misaligned, or AI-made.
 ---
 
 # Unslop UI
 
-Rules distilled from gokhan's three-part video series "How to unslop your UI" (x.com/gkurttech, December 2026), originally compiled by Una Kravets (https://gist.github.com/una/0d38779ee4957903d0f20098c2126cd2). The wording, grouping, checks and exceptions here are our own.
+Thirty practical craft rules inspired by Gokhan's December 2026 "How to unslop your UI" video series (`x.com/gkurttech`) and Una Kravets's original skill structure. All text, checks, and scripts in this repository are original MIT-licensed writing.
 
-One idea sits behind all 30: **everything on the screen has to earn its place.** Generated interfaces add things (a tint, a badge, a subtitle, a stat) because the space was free. Most fixes are deletions, and the rest make the things that stay agree with each other.
+Every rule serves one standard: **nothing stays on screen without earning its place.** Generated interfaces fill empty space with tints, pills, helper lines, and invented metrics. Most fixes remove clutter first, then bring everything that remains into strict visual agreement.
 
-## How to run it
+## Audit workflow
 
-1. **Look before reading code.** Open every screen at the widths people really use, in light and dark. Include the states nobody screenshots: empty, loading, filtered to nothing, one item, very long names, a failed save, a form with an error.
-2. **Measure, don't eyeball.** Read element positions from the page (`getBoundingClientRect`) and list left edges, right edges and the gaps between neighbours. Uneven spacing shows up as numbers that should match and don't.
-3. **Go through the five groups below in order.** Deleting comes first, so you don't align something you are about to remove.
-4. **Take a second pass that only deletes.** With the first fixes in, ask of each remaining element: would anyone miss it? Remove what no one would.
-5. **Check again** in the same widths and states, and confirm nothing useful went missing. Removing text from the screen must not remove a control's accessible name.
-6. **Report** what changed, by screen, and name anything you left alone on purpose.
+1. **Inspect rendered views before reading code.** Open every screen across real phone and desktop widths (such as `390px` and `1440px`), in every supported theme, and across awkward states: empty, loading, zero search results, single item, long strings, failed save, and form validation error.
+2. **Measure geometry instead of eyeballing.** Read `getBoundingClientRect()` positions on the live page to record left edges, right edges, container widths, and neighbour gaps. Alignment drift shows up immediately in numbers.
+3. **Audit the five categories in order.** Delete unnecessary decoration and copy before aligning what stays.
+4. **Run a deletion-only second pass.** After the main edits, challenge every remaining label, border, icon, and panel: would a real user miss it if it disappeared? Remove anything that fails that test.
+5. **Re-check every width and state.** Confirm nothing useful vanished and that trimming visible text did not break any control's accessible name.
+6. **Report cleanly.** List what changed per screen, what was intentionally kept, and what could not be checked.
 
-**What the user chose wins.** If they asked for a color, a layout or a wording, or picked it from options, keep it and mention the conflict instead of overriding it. Never remove information or a feature just to look cleaner. If a fix would, propose it.
+**User intent always wins.** Keep colors, layouts, art, or copy the user explicitly requested or selected, and flag any trade-off rather than overriding them. Never delete factual content or working functionality merely to look minimal; propose any content removal first.
 
 ## 1. Decoration
 
-| # | The tell | Do this | Leave it when |
+| # | Slop habit | Fix | Keep when |
 | --- | --- | --- | --- |
-| 1 | A colored stripe down the left of rows or cards | Drop it. Separate with space or a quiet fill | The color is a real key, like a calendar's own colors |
-| 2 | Gradients, glows and colored shadows on cards, text or buttons | One flat color | It is a mask that hints at more to scroll |
-| 3 | Emoji standing in for icons | One set of line icons, same size and stroke | The person typed the emoji |
-| 4 | A sparkle icon on anything a model does | Name the action in words, no icon | Never |
-| 5 | Pulsing "live" dots on things that aren't live | Show one only on what is happening right now | It reflects real state that updates |
-| 6 | Different colors for icons, tags or subtitles just for variety | Neutral by default. Color means one thing: selected, urgent, wrong | The color itself is the data |
-| 7 | Boxes inside boxes, and a border around every group | Group with space and a heading. At most one line between groups | A dense table needs its rules |
-| 8 | Illustrated or generated stand-ins where a photo belongs | A real photo, or a plain empty space that offers to add one | Never invent a picture of a real thing |
+| 1 | Colored accent bar on the left edge of cards, callouts, or rows | Remove the bar; separate items with spacing or a subtle surface fill | The color is a meaningful category key (such as calendar colors) |
+| 2 | Gratuitous gradients, glows, or colored shadows on cards, buttons, or headings | Use flat, calm surfaces and colors | A subtle scroll mask signals overflowing content |
+| 3 | Emoji or loose Unicode symbols standing in for UI icons | Use one consistent line-icon set with uniform stroke and size | The emoji is user-authored content |
+| 4 | Sparkle or magic-wand icons attached to AI actions | Describe the action in plain words with no novelty icon | Never |
+| 5 | Pulsing "live" indicator dots on static or idle items | Reserve pulsing indicators strictly for live, actively updating state | Real live state is being streamed or polled |
+| 6 | Multi-color icon tints, tag colors, or subtitles added only for variety | Default to neutral tones; spend color on selected, urgent, or error states | The color itself encodes real data |
+| 7 | Bordered boxes nested inside bordered boxes | Group content with whitespace and clear headings; use at most one divider between groups | A dense data table requires grid lines |
+| 8 | Generic generated art or placeholder graphics where a real photograph belongs | Show a real photo, or a clean empty slot inviting one | Never fabricate photos of real people, places, or events |
 
 ## 2. Words
 
-| # | The tell | Do this | Leave it when |
+| # | Slop habit | Fix | Keep when |
 | --- | --- | --- | --- |
-| 9 | A helper line under every title and field that repeats the label | Delete it | It answers something people really get wrong |
-| 10 | Slogans as headings ("Room to breathe") | Name the thing: Storage, Backups, Files | It is a marketing headline, and even then be plain |
-| 11 | Hype words: supercharge, elevate, seamless, effortless, cutting-edge | Say what it does and stop | Never |
-| 12 | A small pill or tracked capitals above the heading | Delete it | Never |
-| 13 | Buttons called Submit, OK or Confirm | Verb plus object: Send invite, Archive class | Cancel and Close already say what they do |
-| 14 | Pilcrows, section signs, dashes and trailing dots used for style | Plain punctuation, or two sentences | A range like 34–36, or a minus sign |
-| 15 | Stats nobody measured ("6,836+ happy customers") | Show real content, or nothing | The number comes from data you can point to |
-| 16 | The same kind of value written several ways: dates, money, units | One format for each kind, everywhere | The original wording is a quote |
+| 9 | Subtitles, helper lines, or input placeholders that just echo the label | Delete the duplicate text or give a concrete format example | The note prevents a genuine user mistake |
+| 10 | Clever slogans used as functional section headings | Name the thing plainly (e.g., Storage, Backups, Bookings) | Deliberate marketing headline, kept concise |
+| 11 | Marketing buzzwords (`supercharge`, `elevate`, `seamless`, `effortless`, `cutting-edge`, `unlock`, `leverage`) | State clearly what the feature does and stop | Never |
+| 12 | Decorative pill badges or wide-tracked uppercase kickers above headings | Remove them | The label carries real metadata (e.g., date, category, or brand rule) |
+| 13 | Generic action labels (`Submit`, `OK`, `Confirm`, `Learn more`) | Use verb + object (`Send booking request`, `Save changes`) | Standard dismiss labels like `Cancel` or `Close` |
+| 14 | Decorative em-dashes, trailing ellipses, pilcrows (`¶`), or section signs (`§`) | Use plain punctuation or split into two clear sentences | Numeric ranges (`34–36`), minus signs, or quoted source text |
+| 15 | Unverified or invented metrics (`10,000+ happy users`) | Replace with verifiable facts or remove completely | Backed by a real, auditable source |
+| 16 | Mixed formatting for dates, currencies, or units across screens | Standardize on one format per value type everywhere | Direct historical quotes |
 
 ## 3. Hierarchy
 
-| # | The tell | Do this | Leave it when |
+| # | Slop habit | Fix | Keep when |
 | --- | --- | --- | --- |
-| 17 | Several filled buttons competing in one view | One filled button for the main action. The rest quiet | - |
-| 18 | A status badge on every row | Badge only the exceptions. Normal needs no label | People scan for that status all day |
-| 19 | A new font size for every element | Three or four sizes. Use weight and color for the rest | Inputs on phones stay at 16px or more, or iOS zooms in |
-| 20 | Greeting, stats, filters and metadata nobody asked for | Second pass: delete until the main content comes first | The filter is how people find things |
-| 21 | One setting is a switch, the next a checkbox, the next a menu | One component for one kind of job | The choices really differ |
-| 22 | Placement that ignores how good apps do it, like a total far from the pay button | Look at three real apps that do this job, then follow what they share | - |
+| 17 | Multiple solid primary buttons competing in the same viewport or group | Keep one filled primary button for the main action; demote secondary actions | — |
+| 18 | Status badges stamped on every normal row | Badge exceptions only (warnings, errors, pending, overdue); normal needs no tag | Operators actively triage that status all day |
+| 19 | Dozens of ad-hoc font sizes across one screen | Consolidate to 3–4 core sizes and distinguish hierarchy with weight and contrast | Keep mobile form inputs at `>= 16px` to prevent iOS auto-zoom |
+| 20 | Unrequested greetings, KPI strips, or filter bars pushing core content down | Delete secondary chrome until the primary task leads the screen | Filters are genuinely required to locate records |
+| 21 | Inconsistent controls for identical decisions (mix of switches, checkboxes, selects) | Use one consistent control type for the same kind of choice | Options have genuinely different semantics |
+| 22 | Unfamiliar placement of paired elements (e.g., total far from checkout button) | Follow proven domain conventions from strong real-world apps | — |
 
 ## 4. Alignment
 
-| # | The tell | Do this |
+| # | Slop habit | Fix |
 | --- | --- | --- |
-| 23 | Left edges, field widths and buttons that are 1 to 8px apart | One left edge and one right edge per column. Zero difference, measured |
-| 24 | Content that gets wider or narrower from page to page | The same width and side margins on every page and tab |
-| 25 | Gaps that vary for no reason | Pick a short scale (4, 8, 12, 16, 24, 32). Same relationship, same gap |
+| 23 | Column edges, inputs, or buttons misaligned by 1–8px | Lock every column to one shared left edge and right edge (`0px` drift measured) |
+| 24 | Content container width or side gutters shifting between routes or tabs | Share one container max-width and side-margin rule across all views |
+| 25 | Arbitrary spacing gaps between equivalent elements | Adopt a tight spacing scale (`4, 8, 12, 16, 24, 32px`, plus section rhythm) so equal relationships share equal gaps |
 
-Watch for the usual causes: an empty wrapper that still takes part in a flex or grid `gap`, a `min-height` kept for something hidden, paddings from two parents adding up, and optical extras such as a 2px inset on text under a picture.
+Common root causes to check: empty wrapper elements consuming flex/grid `gap`, leftover `min-height` on hidden slots, stacked padding from parent and child containers, and optical 1–3px offsets on text beneath media.
 
 ## 5. Behavior
 
-| # | The tell | Do this |
+| # | Slop habit | Fix |
 | --- | --- | --- |
-| 26 | Only a small "View" link or the picture is clickable | The whole row or card opens it, with other controls inside still working on their own |
-| 27 | Rows that give no sign they can be clicked | A quiet fill under the pointer, across the full row. Only for devices that hover |
-| 28 | A dialog that opens another dialog | Do the step in place, inside the first one. For risky actions use undo or hold, not "Are you sure?" |
-| 29 | Things that move when a picture, button or message arrives | Reserve the final size when it is sure to come. When it may never come, take no space at all |
-| 30 | A spinner, then blocks, then bars, then content. Or "Nothing here" shown before loading ends | One placeholder in the shape of the real content, then the content. Show the empty state only after loading |
+| 26 | Cards or rows where only a tiny link or thumbnail is clickable | Make the entire card or row trigger the primary destination while keeping inner controls independent |
+| 27 | Interactive rows or cards with no pointer feedback, or sticky hover on touchscreens | Provide a subtle full-row hover fill strictly inside `@media (hover: hover)` |
+| 28 | Stacked modals (a dialog opening a second dialog) | Perform confirmations inline inside the existing dialog, or use undo / press-and-hold |
+| 29 | Layout shift (CLS) when images, buttons, or validation banners load | Reserve explicit dimensions for guaranteed media; collapse optional banners to zero space until needed |
+| 30 | Multi-stage loading flicker (spinner -> blocks -> content) or premature empty states | Render one skeleton matching the final layout, and show empty states only after loading completes |
 
-Also in the videos' spirit: a scrollbar should be thin, quiet and never push content sideways (`scrollbar-width: thin`, `scrollbar-gutter: stable`).
+**Scrollbars:** Keep scrollbars quiet and layout-stable (`scrollbar-width: thin; scrollbar-gutter: stable` on root scroll containers, and thin scrollbars on inner scrolling regions).
 
-## Quick searches
+## Quick code searches
 
-Starting points, not proof. Check each hit on the screen.
+Use these as starting points to verify visually on rendered screens:
 
-| Looking for | Search for |
+| Signal | Search pattern |
 | --- | --- |
-| Stripes | `border-left:`, `border-inline-start`, `border-l-` |
-| Gradients and glows | `linear-gradient`, `radial-gradient`, `bg-gradient`, `background-clip: text`, `blur-3xl` |
-| Too many sizes | every distinct `font-size`, then count them |
-| Capitals | `text-transform: uppercase`, `letter-spacing: .1em`, `tracking-wide` |
-| Characters as icons | `✓ ✕ × ★ → ✨ •` inside markup or strings |
-| Vague buttons | `>Submit<`, `>OK<`, `>Confirm<`, `'Submit'` |
-| Stacked dialogs | every place that opens a dialog, and what may already be open there |
-| Missing hover | clickable elements with no `:hover` rule inside `@media (hover: hover)` |
-| Mixed units | `yd` and `yards`, `min` and `minutes`, `toLocaleDateString` options that differ |
+| Left accent bars | `border-left:`, `border-inline-start`, `border-l-` |
+| Gradients & glows | `linear-gradient`, `radial-gradient`, `bg-gradient`, `background-clip: text`, `blur-3xl` |
+| Type sprawl | Collect distinct computed `font-size` values per route |
+| Tracked uppercase | `text-transform: uppercase`, `letter-spacing: .1em`, `tracking-wide` |
+| Character icons | `✓ ✕ × ★ → ✨ •` in markup or strings |
+| Vague buttons | `>Submit<`, `>OK<`, `>Confirm<`, `Learn more` |
+| Stacked dialogs | Every modal/dialog trigger and whether another dialog can already be open |
+| Unguarded hovers | `:hover` rules outside `@media (hover: hover)` |
+| Mixed formats | Divergent `toLocaleDateString` options or mixed currency/unit strings |
 
 ## Bundled measurement script
 
-Run [scripts/audit-ui.mjs](./scripts/audit-ui.mjs) against any running app URL to collect measured `getBoundingClientRect` alignment data, spacing scale values, font-size counts, CLS, scrollbar checks, hover-query checks, and DOM signals across viewports and color schemes:
+Run [`scripts/audit-ui.mjs`](./scripts/audit-ui.mjs) from this skill directory against any running URL to collect measured `getBoundingClientRect()` geometry, spacing values, font-size counts, broken images, CLS, scrollbar settings, unguarded `:hover` rules, and DOM signals across viewports and color schemes:
 
 ```bash
-node scripts/audit-ui.mjs http://localhost:3000 \
+node <path-to-plugin>/skills/unslop-ui/scripts/audit-ui.mjs http://localhost:3000 \
   --pages /,/about,/pricing \
   --widths 390,1440 \
   --schemes light,dark \
@@ -108,10 +108,12 @@ node scripts/audit-ui.mjs http://localhost:3000 \
   --shots ./unslop-shots
 ```
 
-Treat every item in the JSON report as a starting point to inspect on the rendered screen, never a blind auto-delete list.
+Every item in the JSON output is a prompt for visual judgment, never a blind auto-delete checklist.
 
 ## Report format
 
-- **Fixed:** screen, what was wrong in a few words, what it is now.
-- **Left alone:** what, and why (the user chose it, or it carries meaning).
-- **Not checked:** real devices, or states you could not reach.
+Always structure your review under these three headings:
+
+- **Fixed:** Screen or route, what failed (with measured values), and what it is now.
+- **Left alone:** Deliberate choices kept on purpose (user decision, brand rule, or real meaning).
+- **Not checked:** Physical devices, authenticated states, or edge flows you could not reach.

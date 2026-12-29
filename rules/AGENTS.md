@@ -15,4 +15,4 @@ Everything on the screen has to earn its place. What the user explicitly chose w
 - **Alignment:** Align left and right edges per column to 0px variance. Keep page width and side margins consistent across pages and tabs. Use one spacing scale (such as 4, 8, 12, 16, 24, 32px) so equal relationships share the same gap.
 - **Behavior:** Make whole cards and rows clickable when they open one destination, keeping inner controls independent. Put row/card hover fills inside `@media (hover: hover)`. Never stack one dialog on top of another. Reserve dimensions for media and messages that are certain to load; take no space for optional ones. Match loading skeletons to real layout and show empty states only after loading finishes. Use thin, non-shifting scrollbars (`scrollbar-width: thin`, `scrollbar-gutter: stable`).
 
-For full audits, measurements, quick searches, and the structured report format, invoke the `unslop-ui` skill.
+For full audits, measurements, and the structured report format, invoke the `unslop-ui` skill. Use `design-principles`, `project-goals`, and `empirical-research` to lock project taste rules, measurable quality bars, and pre-build evidence checks.

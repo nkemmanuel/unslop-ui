@@ -13,7 +13,7 @@ Adapted from Lauren Tan's "3 Skills for 2027" workflow.
 
 1. **Read the last 100 commits and PR reviews.** Inspect real `git log --no-merges -n 100`, merged PR descriptions, closed/unmerged PRs, and review comments. Pay special attention to commits that revert, restore, simplify, or correct earlier changes (such as "restore", "again", "keep", "remove", "simplify").
 2. **Find every pattern the author keeps saying yes and no to.** Group repeated yes/no decisions into durable trade-off themes rather than one-off bug fixes.
-3. **Write 5 durable principles into `.agents/skills/design-principles/SKILL.md` for this project**, citing the real commit hashes and PR numbers that prove each principle.
+3. **Write 5 durable principles into your project's locked skill file** (`.agents/skills/design-principles/SKILL.md` for Antigravity/Cursor, or `.claude/skills/design-principles/SKILL.md` for Claude Code), citing the real commit hashes and PR numbers that prove each principle.
 4. **Ask the user to approve the 5 principles before locking the file.** Never finalize project principles silently.
 5. **Run the 5-decision eval before deciding solo.** Test the locked principles against 5 real past PR decisions (withholding the outcome during reasoning) and patch any ambiguity until 5/5 match.
 

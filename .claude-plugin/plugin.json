@@ -1,6 +1,6 @@
 {
   "name": "unslop-ui",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Find and fix the 30 habits that make an interface look AI-generated, plus durable /design-principles, /project-goals, and /empirical-research workflows, a DOM measurement audit script, and a UI review agent.",
   "author": {
     "name": "N.K. Emmanuel",

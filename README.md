@@ -1,6 +1,6 @@
 # Unslop UI Plugin
 
-A general-purpose UI design quality plugin for Antigravity, Claude Code, and Cursor. It packages Una Kravets's [`unslop-ui` skill](https://gist.github.com/una/0d38779ee4957903d0f20098c2126cd2) (distilled from Gokhan's December 2026 "How to unslop your UI" video series at `x.com/gkurttech`) together with lightweight always-on design guardrails, a portable Playwright DOM and geometry measurement script, and a dedicated UI review agent.
+A general-purpose UI design quality plugin for Antigravity, Claude Code, and Cursor. It provides original MIT-licensed 30-rule anti-slop guidance inspired by Gokhan's December 2026 "How to unslop your UI" video series (`x.com/gkurttech`) and Una Kravets's [`unslop-ui` skill](https://gist.github.com/una/0d38779ee4957903d0f20098c2126cd2), together with lightweight always-on design guardrails, durable `/design-principles`, `/project-goals`, and `/empirical-research` skills, a portable Playwright DOM and geometry measurement script, and a dedicated UI review agent.
 
 One principle sits behind all 30 rules: **everything on the screen has to earn its place.** What the user chose always wins.
 
